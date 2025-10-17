@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+  <head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color:blue; /* Page background */
+      padding: 20px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background-color: #e0e0e0; /* Product background */
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 5px;
+    }
+    select {
+      padding: 5px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+    <title>Product list</title>
+<body>
+  <h2>Product List</h2>
+  <select id="cat" onchange="show()">
+    <option>All</option>
+    <option>Stationery</option>
+    <option>Bags</option>
+    <option>Electronics</option>
+  </select>
+  <ul id="list"></ul>
+
+  <script>
+    const products = [
+      {name:"Notebook",price:50,category:"Stationery"},
+      {name:"Pen",price:10,category:"Stationery"},
+      {name:"Bag",price:1500,category:"Bags"},
+      {name:"Headphones",price:1200,category:"Electronics"}
+    ];
+
+    function show(){
+      const cat = document.getElementById("cat").value;
+      const filtered = cat==="All"? products : products.filter(p=>p.category===cat);
+      document.getElementById("list").innerHTML = filtered.map(p=><li>${p.name} - ₹${p.price} (${p.category})</li>).join('');
+    }
+
+    show();
+  </script>
+</body>
+</html>
